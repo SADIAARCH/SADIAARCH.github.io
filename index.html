@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sadia Rahman — Portfolio | Compilers, Systems, AI & Full-Stack</title>
+  <meta name="description" content="Portfolio of Sadia Rahman (SADIAARCH): compilers, systems software, AI tools, and interactive full-stack web applications." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-elev: #0e1627;
+      --bg-card: rgba(15, 23, 42, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-hover: rgba(56, 189, 248, 0.45);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-3: #34d399;
+      --shadow: 0 20px 50px rgba(2, 6, 23, 0.55);
+      --radius: 16px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-elev: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.92);
+      --border: rgba(15, 23, 42, 0.1);
+      --border-hover: rgba(2, 132, 199, 0.45);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --accent-3: #059669;
+      --shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse 65% 45% at 12% 0%, rgba(56, 189, 248, 0.14), transparent 60%),
+        radial-gradient(ellipse 55% 40% at 88% 10%, rgba(129, 140, 248, 0.14), transparent 60%);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-3);
+      box-shadow: 0 0 10px var(--accent-3);
+    }
+
+    h1 {
+      font-size: clamp(2.35rem, 4.6vw, 3.55rem);
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent-3));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      box-shadow: 0 10px 26px rgba(56, 189, 248, 0.25);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-hover);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 480px;
+    }
+
+    .stat-box {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    .stat-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Hero Terminal Card */
+    .terminal {
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: #0b1220;
+      color: #e2e8f0;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(30, 41, 59, 0.7);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    .dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .terminal-body {
+      padding: 20px;
+      font-size: 0.84rem;
+      line-height: 1.75;
+    }
+
+    .t-dim { color: #64748b; }
+    .t-cyan { color: #38bdf8; }
+    .t-indigo { color: #a5b4fc; }
+    .t-green { color: #34d399; }
+    .t-amber { color: #fbbf24; }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    h2 {
+      font-size: clamp(1.55rem, 2.8vw, 2.1rem);
+      letter-spacing: -0.025em;
+      font-weight: 800;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 560px;
+    }
+
+    /* Live Demos Grid */
+    .demos-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .demo-card {
+      padding: 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .demo-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow);
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--accent-3);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .demo-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .demo-card p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .demo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Filter Pills */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      padding: 22px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow);
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .cat-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+    }
+
+    .project-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 8px;
+    }
+
+    .project-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .tech-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .tech-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: color-mix(in srgb, var(--text) 6%, transparent);
+      color: var(--text-muted);
+    }
+
+    .card-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .card-links a {
+      color: var(--text);
+      transition: color 0.15s ease;
+    }
+
+    .card-links a:hover {
+      color: var(--accent);
+    }
+
+    .card-links a.live {
+      color: var(--accent-3);
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .skill-card {
+      padding: 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    .skill-card h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--accent);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .skill-tags span {
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+    }
+
+    /* Footer / Contact */
+    .contact-card {
+      padding: 36px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, var(--bg-elev)), color-mix(in srgb, var(--accent-2) 12%, var(--bg-elev)));
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .contact-card h2 {
+      margin-bottom: 6px;
+    }
+
+    .contact-card p {
+      color: var(--text-muted);
+      max-width: 520px;
+    }
+
+    footer {
+      padding: 30px 0 46px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .demos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      nav { display: none; }
+      .demos-grid, .projects-grid, .skills-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 44px; }
+      .contact-card { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-mark">SR</span>
+        <span>Sadia Rahman</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#demos">Live Demos</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Connect</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme">☀ Light</button>
+        <a class="icon-btn" href="https://github.com/SADIAARCH" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow"><span class="dot"></span> Portfolio Showcase · @SADIAARCH</span>
+          <h1>Hi, I'm <span class="gradient-text">Sadia Rahman</span></h1>
+          <p class="hero-desc">
+            Building <strong>compilers &amp; systems software</strong>, <strong>computer architecture labs</strong>, <strong>explainable AI tools</strong>, and <strong>full-stack web applications</strong> — engineered cleanly from low-level C/C++ up to interactive browser experiences.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#projects">Explore Projects ↓</a>
+            <a class="btn btn-secondary" href="#demos">Try Live Demos</a>
+            <a class="btn btn-secondary" href="https://www.linkedin.com/in/sadia-rahman-2b14ba282" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </div>
+          <div class="stats-row">
+            <div class="stat-box">
+              <span class="stat-val">13+</span>
+              <span class="stat-label">Original Projects</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-val">4</span>
+              <span class="stat-label">Live Web Demos</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-val">6+</span>
+              <span class="stat-label">Languages Used</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="terminal" aria-label="Engineering focus summary">
+          <div class="terminal-bar">
+            <div class="dots">
+              <span style="background:#f87171"></span>
+              <span style="background:#fbbf24"></span>
+              <span style="background:#34d399"></span>
+            </div>
+            <span>sadia@portfolio ~ overview</span>
+          </div>
+          <div class="terminal-body">
+            <div><span class="t-dim">$</span> <span class="t-cyan">cat</span> focus_areas.yml</div>
+            <div><span class="t-indigo">compilers:</span></div>
+            <div>&nbsp;&nbsp;- DLCompiler <span class="t-dim">(C++, IR, Fusion, DCE)</span></div>
+            <div>&nbsp;&nbsp;- c-tac-mips-lab <span class="t-dim">(C → TAC → MIPS32)</span></div>
+            <div>&nbsp;&nbsp;- Kaleidoscope &amp; bridgelang_tac</div>
+            <div><span class="t-indigo">systems_and_web:</span></div>
+            <div>&nbsp;&nbsp;- the-exhibition <span class="t-dim">(C raw sockets + SQLite)</span></div>
+            <div>&nbsp;&nbsp;- OrbitStock <span class="t-dim">(Node.js, Express, MySQL)</span></div>
+            <div><span class="t-indigo">ai_and_security:</span></div>
+            <div>&nbsp;&nbsp;- proofpath-ai <span class="t-dim">(Python + Amazon Bedrock)</span></div>
+            <div>&nbsp;&nbsp;- ir-triage <span class="t-dim">(Incident Response + Streamlit)</span></div>
+            <div><span class="t-green">✓ All 4 GitHub Pages demos live &amp; verified</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demos">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Interactive Browser Apps</span>
+            <h2>Live Demos You Can Try Now</h2>
+          </div>
+          <p class="section-sub">Hosted directly on GitHub Pages — click any project to explore in the browser without installing dependencies.</p>
+        </div>
+        <div class="demos-grid">
+          <a class="demo-card" href="https://sadiaarch.github.io/c-tac-mips-lab/" target="_blank" rel="noopener noreferrer">
+            <div>
+              <span class="live-pill"><span class="dot"></span> Live Demo</span>
+              <h3>C → TAC → MIPS Lab</h3>
+              <p>Interactive compiler learning platform and online judge with 18 C-to-MIPS32 challenges.</p>
+            </div>
+            <span class="demo-link">Launch App ↗</span>
+          </a>
+
+          <a class="demo-card" href="https://sadiaarch.github.io/marinas-ocean-adventure/" target="_blank" rel="noopener noreferrer">
+            <div>
+              <span class="live-pill"><span class="dot"></span> Live Demo</span>
+              <h3>Marina's Ocean Adventure</h3>
+              <p>Ocean conservation game with 5 playable mini-games built using Phaser 3 and Web Audio API.</p>
+            </div>
+            <span class="demo-link">Launch App ↗</span>
+          </a>
+
+          <a class="demo-card" href="https://sadiaarch.github.io/CancerQuest/" target="_blank" rel="noopener noreferrer">
+            <div>
+              <span class="live-pill"><span class="dot"></span> Live Demo</span>
+              <h3>CancerQuest</h3>
+              <p>Interactive bilingual cancer science explorer backed by WHO, IARC, and AICR educational references.</p>
+            </div>
+            <span class="demo-link">Launch App ↗</span>
+          </a>
+
+          <a class="demo-card" href="https://sadiaarch.github.io/gc-detector/" target="_blank" rel="noopener noreferrer">
+            <div>
+              <span class="live-pill"><span class="dot"></span> Live Demo</span>
+              <h3>GC Detector</h3>
+              <p>Interactive mark-and-sweep garbage collection visualizer for exploring heap reachability.</p>
+            </div>
+            <span class="demo-link">Launch App ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Selected Engineering Work</span>
+            <h2>Featured Projects</h2>
+          </div>
+          <div class="filters" role="tablist" aria-label="Filter projects by category">
+            <button class="filter-btn active" data-filter="all" type="button">All (13)</button>
+            <button class="filter-btn" data-filter="compilers" type="button">Compilers &amp; Systems</button>
+            <button class="filter-btn" data-filter="fullstack" type="button">Full-Stack &amp; Web</button>
+            <button class="filter-btn" data-filter="ai" type="button">AI &amp; Security</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <article class="project-card" data-category="compilers">
+            <div>
+              <div class="card-top"><span class="cat-badge">Compilers</span></div>
+              <h3>DLCompiler</h3>
+              <p>Deep learning compiler written in C++ featuring custom IR, Gemm lowering, constant folding, dead-code elimination, and operator fusion passes.</p>
+              <div class="tech-list">
+                <span class="tech-pill">C++</span><span class="tech-pill">CMake</span><span class="tech-pill">IR</span><span class="tech-pill">Python</span>
+              </div>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/SADIAARCH/DLCompiler" target="_blank" rel="noopener noreferrer">Source Code ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="compilers">
+            <div>
+              <div class="card-top"><span class="cat-badge">Compilers · EdTech</span></div>
+              <h3>c-tac-mips-lab</h3>
+              <p>Interactive browser-based learning platform and online judge teaching C to Three-Address Code (TAC) and MIPS32 assembly across 18 coding challenges.</p>
+              <div class="tech-list">
+                <span class="tech-pill">JavaScript</span><span class="tech-pill">MIPS32</span><span class="tech-pill">TAC</span><span class="tech-pill">HTML/CSS</span>
+              </div>
+            </div>
+            <div class="card-links">
+              <a class="live" href="https://sadiaarch.github.io/c-tac-mips-lab/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+              <a href="https://github.com/SADIAARCH/c-tac-mips-lab" target="_blank" rel="noopener noreferrer">Source Code ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="fullstack">
+            <div>
+              <div class="card-top"><span class="cat-badge">Systems · Full-Stack</span></div>
+              <h3>the-exhibition</h3>
+              <p>Full-stack art exhibition inventory system powered by a custom C backend with SQLite, a REST API over raw sockets, and a live gallery dashboard.</p>
+              <div class="tech-list">
+                <span class="tech-pill">C</span><span class="tech-pill">SQLite</span><span class="tech-pill">Raw Sockets</span><span class="tech-pill">HTML/JS</span>
+              </div>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/SADIAARCH/the-exhibition" target="_blank" rel="noopener noreferrer">Source Code ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="fullstack">
+            <div>
+              <div class="card-top"><span class="cat-badge">Full-Stack</span></div>
+              <h3>OrbitStock</h3>
+              <p>Full-stack space mission inventory management platform featuring a Node.js/Express REST API, MySQL relational schema, transactions, and authentication.</p>
+              <div class="tech-list">
+                <span class="tech-pill">Node.js</span><span class="tech-pill">Express</span><span class="tech-pill">MySQL</span><span class="tech-pill">JavaScript</span>
+              </div>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/SADIAARCH/OrbitStock" target="_blank" rel="noopener noreferrer">Source Code ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="ai">
+            <div>
+              <div class="card-top"><span class="cat-badge">AI · Verification</span></div>
+              <h3>proofpath-ai</h3>
+              <p>Explainable AI fact-checking application that audits machine learning accuracy claims using deterministic Python checks, benchmarks, and Amazon Bedrock.</p>
+              <div class="tech-list">
+                <span class="tech-pill">Python</span><span class="tech-pill">Amazon Bedrock</span><span class="tech-pill">Benchmarks</span>
+              </div>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/SADIAARCH/proofpath-ai" target="_blank" rel="noopener noreferrer">Source Code ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="fullstack">
+            <div>
+              <div class="card-top"><span class="cat-badge">Game · Education</span></div>
+              <h3>marinas-ocean-adventure</h3>
+              <p>Interactive ocean conservation game with 5 themed mini-games crafted with Phaser 3 and synthesized sound effects via the Web Audio API.</p>
+              <div class="tech-list">
+                <span class="tech-pill">JavaScript</span><span class="tech-pill">Phaser 3</span><span class="tech-pill">Web Audio</span>
+              </div>
+            </div>
+            <div class="card-links">
+              <a class="live" href="https://sadiaarch.github.io/marinas-ocean-adventure/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+              <a href="https://github.com/SADIAARCH/marinas-ocean-adventure" target="_blank" rel="noopener noreferrer">Source Code ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="ai">
+            <div>
+              <div class="card-top"><span class="cat-badge">Security · AI</span></div>
+              <h3>ir-triage</h3>
+              <p>Incident response triage assistant built with Python, Streamlit, and Amazon Bedrock to help structure and prioritize security alerts.</p>
+              <div class="tech-list">
+                <span class="tech-pill">Python</span><span class="tech-pill">Streamlit</span><span class="tech-pill">Security</span>
+              </div>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/SADIAARCH/ir-triage" target="_blank" rel="noopener noreferrer">Source Code ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="fullstack">
+            <div>
+              <div class="card-top"><span class="cat-badge">EdTech · Web</span></div>
+              <h3>CancerQuest</h3>
+              <p>Interactive bilingual cancer science explorer featuring custom SVG diagrams and educational content informed by WHO, IARC, and AICR resources.</p>
+              <div class="tech-list">
+                <span class="tech-pill">JavaScript</span><span class="tech-pill">SVG</span><span class="tech-pill">HTML/CSS</span>
+              </div>
+            </div>
+            <div class="card-links">
+              <a class="live" href="https://sadiaarch.github.io/CancerQuest/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+              <a href="https://github.com/SADIAARCH/CancerQuest" target="_blank" rel="noopener noreferrer">Source Code ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="compilers">
+            <div>
+              <div class="card-top"><span class="cat-badge">Runtime · Visualizer</span></div>
+              <h3>gc-detector</h3>
+              <p>Interactive mark-and-sweep garbage collection visualizer illustrating object graphs, root sets, reachability tracing, and sweep phases.</p>
+              <div class="tech-list">
+                <span class="tech-pill">JavaScript</span><span class="tech-pill">Garbage Collection</span><span class="tech-pill">HTML/CSS</span>
+              </div>
+            </div>
+            <div class="card-links">
+              <a class="live" href="https://sadiaarch.github.io/gc-detector/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+              <a href="https://github.com/SADIAARCH/gc-detector" target="_blank" rel="noopener noreferrer">Source Code ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="ai">
+            <div>
+              <div class="card-top"><span class="cat-badge">Computer Vision</span></div>
+              <h3>AI-Coloring-Page_Generator</h3>
+              <p>Generative AI coloring page creator combining Stable Diffusion with OpenCV line-extraction post-processing and a Streamlit interface.</p>
+              <div class="tech-list">
+                <span class="tech-pill">Python</span><span class="tech-pill">OpenCV</span><span class="tech-pill">Stable Diffusion</span>
+              </div>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/SADIAARCH/AI-Coloring-Page_Generator" target="_blank" rel="noopener noreferrer">Source Code ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="compilers">
+            <div>
+              <div class="card-top"><span class="cat-badge">Compilers</span></div>
+              <h3>Kaleidoscope_project</h3>
+              <p>LLVM Kaleidoscope compiler implementation in C++ configured with Clang, CMake, and Ninja for clean cross-platform builds.</p>
+              <div class="tech-list">
+                <span class="tech-pill">C++</span><span class="tech-pill">LLVM</span><span class="tech-pill">CMake</span>
+              </div>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/SADIAARCH/Kaleidoscope_project" target="_blank" rel="noopener noreferrer">Source Code ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="compilers">
+            <div>
+              <div class="card-top"><span class="cat-badge">Compilers</span></div>
+              <h3>bridgelang_tac</h3>
+              <p>C implementation exploring Three-Address Code (TAC) generation and intermediate representation workflows.</p>
+              <div class="tech-list">
+                <span class="tech-pill">C</span><span class="tech-pill">TAC</span><span class="tech-pill">Compiler IR</span>
+              </div>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/SADIAARCH/bridgelang_tac" target="_blank" rel="noopener noreferrer">Source Code ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="compilers">
+            <div>
+              <div class="card-top"><span class="cat-badge">Languages</span></div>
+              <h3>BasicFortran</h3>
+              <p>Programming languages exploration implementing foundational Fortran-style language constructs in C++.</p>
+              <div class="tech-list">
+                <span class="tech-pill">C++</span><span class="tech-pill">Languages</span><span class="tech-pill">Coursework</span>
+              </div>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/SADIAARCH/BasicFortran" target="_blank" rel="noopener noreferrer">Source Code ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Capabilities</span>
+            <h2>Technical Stack</h2>
+          </div>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>Languages</h3>
+            <div class="skill-tags">
+              <span>C</span><span>C++</span><span>Python</span><span>JavaScript</span><span>Verilog</span><span>MIPS32</span><span>SQL</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Compilers &amp; Systems</h3>
+            <div class="skill-tags">
+              <span>LLVM</span><span>Custom IR</span><span>TAC</span><span>CMake</span><span>Raw Sockets</span><span>GC Algorithms</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Full-Stack &amp; Data</h3>
+            <div class="skill-tags">
+              <span>Node.js</span><span>Express</span><span>SQLite</span><span>MySQL</span><span>REST APIs</span><span>HTML/CSS</span><span>Phaser 3</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>AI &amp; Security</h3>
+            <div class="skill-tags">
+              <span>Amazon Bedrock</span><span>Streamlit</span><span>OpenCV</span><span>Stable Diffusion</span><span>IR Triage</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <h2>Explore More &amp; Connect</h2>
+            <p>Browse all source code, documentation, and live experiments on GitHub, or connect on LinkedIn.</p>
+          </div>
+          <div class="cta-row" style="margin-bottom:0">
+            <a class="btn btn-primary" href="https://github.com/SADIAARCH" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
+            <a class="btn btn-secondary" href="https://www.linkedin.com/in/sadia-rahman-2b14ba282" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Built by Sadia Rahman · <a href="https://github.com/SADIAARCH" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">github.com/SADIAARCH</a>
+    </div>
+  </footer>
+
+  <script>
+    // Category filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.project-card');
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach((card) => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('hidden', !match);
+        });
+      });
+    });
+
+    // Dark / Light theme toggle
+    const toggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const saved = localStorage.getItem('sr-theme');
+    if (saved) root.setAttribute('data-theme', saved);
+
+    function syncLabel() {
+      const isLight = root.getAttribute('data-theme') === 'light';
+      toggle.textContent = isLight ? '🌙 Dark' : '☀ Light';
+    }
+    syncLabel();
+
+    toggle.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('sr-theme', next);
+      syncLabel();
+    });
+  </script>
+</body>
+</html>
